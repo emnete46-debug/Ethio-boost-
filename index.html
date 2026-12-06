@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EthioBoost — Real Reach. Instant Momentum.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 165'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='25' y1='130' x2='195' y2='25' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%230052D4'/%3E%3Cstop offset='55%25' stop-color='%231890FF'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='220' height='165' rx='36' fill='%23040814'/%3E%3Cpath d='M84 146L138 96L156 146H84Z' fill='%230062E6'/%3E%3Cpath d='M62 24H154L142 52H87L82 68H124L114 93H74L68 111H112L99 138H45C36 138 30 130 33 121L52 38C54 29 58 24 62 24Z' fill='%23FFFFFF'/%3E%3Cpath d='M36 108C34 128 56 142 94 129C128 117 156 90 175 62L193 74L198 18L146 43L162 54C144 80 118 103 87 113C58 122 43 114 36 108Z' fill='url(%23a)'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================================
        1. iOS 26 LIQUID GLASS DESIGN SYSTEM & TOKENS
@@ -381,7 +382,7 @@
     .wrapper { max-width: 1120px; margin: 0 auto; }
 
     /* =========================================================================
-       4. FLOATING GLASS NAVIGATION & BRAND LOGO
+       4. FLOATING GLASS NAVIGATION & KINETIC BRAND LOGO
        ========================================================================= */
     .topbar {
       display: flex;
@@ -403,11 +404,41 @@
       text-decoration: none;
       color: var(--text-primary);
     }
+    .brand-logo-wrap {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(24, 144, 255, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+      transition: transform 0.35s var(--spring-snappy), border-color 0.25s ease;
+    }
+    .brand:hover .brand-logo-wrap {
+      border-color: var(--border-specular);
+      transform: scale(1.06);
+    }
     .brand-logo-svg {
-      width: 44px;
-      height: 32px;
+      width: 40px;
+      height: 29px;
       flex-shrink: 0;
       filter: drop-shadow(0 4px 12px var(--accent-blue-glow));
+      animation: logoFloatBreath 4.2s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    .brand:hover .logo-arrow-part {
+      animation: arrowThrust 0.7s var(--spring-snappy) forwards;
+    }
+    @keyframes logoFloatBreath {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -1.5px, 0) scale(1.03); }
+    }
+    @keyframes arrowThrust {
+      0% { transform: translate3d(0, 0, 0); }
+      40% { transform: translate3d(5px, -5px, 0) scale(1.05); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
     }
     .brand span {
       background: linear-gradient(135deg, #29b6f6, #0062e6);
@@ -1290,6 +1321,37 @@
       font-weight: 600;
     }
 
+    .track-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .reorder-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(24, 144, 255, 0.42);
+      background: rgba(24, 144, 255, 0.16);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .reorder-pill.done-highlight {
+      border-color: rgba(34, 197, 94, 0.48);
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--accent-green);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1340,23 +1402,25 @@
   <div class="wrapper">
     <!-- Floating Glass Navigation -->
     <header class="topbar glass-chrome">
-      <a href="#" class="brand">
-        <svg class="brand-logo-svg" viewBox="0 0 220 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="ebArrowGradNav" x1="25" y1="130" x2="195" y2="25" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0052D4"/>
-              <stop offset="55%" stop-color="#1890FF"/>
-              <stop offset="100%" stop-color="#38BDF8"/>
-            </linearGradient>
-            <linearGradient id="ebTriGradNav" x1="88" y1="145" x2="152" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#0052D4"/>
-              <stop offset="100%" stop-color="#1890FF"/>
-            </linearGradient>
-          </defs>
-          <path d="M84 146L138 96L156 146H84Z" fill="url(#ebTriGradNav)"/>
-          <path d="M62 24H154L142 52H87L82 68H124L114 93H74L68 111H112L99 138H45C36 138 30 130 33 121L52 38C54 29 58 24 62 24Z" style="fill: var(--logo-e-fill);"/>
-          <path d="M36 108C34 128 56 142 94 129C128 117 156 90 175 62L193 74L198 18L146 43L162 54C144 80 118 103 87 113C58 122 43 114 36 108Z" fill="url(#ebArrowGradNav)"/>
-        </svg>
+      <a href="#" class="brand" onclick="triggerLogoBurst(event, this)">
+        <span class="brand-logo-wrap">
+          <svg id="navLogoSvg" class="brand-logo-svg" viewBox="0 0 220 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ebArrowGradNav" x1="25" y1="130" x2="195" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0052D4"/>
+                <stop offset="55%" stop-color="#1890FF"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+              <linearGradient id="ebTriGradNav" x1="88" y1="145" x2="152" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0052D4"/>
+                <stop offset="100%" stop-color="#1890FF"/>
+              </linearGradient>
+            </defs>
+            <path d="M84 146L138 96L156 146H84Z" fill="url(#ebTriGradNav)"/>
+            <path d="M62 24H154L142 52H87L82 68H124L114 93H74L68 111H112L99 138H45C36 138 30 130 33 121L52 38C54 29 58 24 62 24Z" style="fill: var(--logo-e-fill);"/>
+            <path class="logo-arrow-part" d="M36 108C34 128 56 142 94 129C128 117 156 90 175 62L193 74L198 18L146 43L162 54C144 80 118 103 87 113C58 122 43 114 36 108Z" fill="url(#ebArrowGradNav)"/>
+          </svg>
+        </span>
         <div>Ethio<span>Boost</span></div>
       </a>
       <div class="nav-actions">
@@ -1382,7 +1446,7 @@
         <p>All 103 Membersgram growth packages in ETB—global & country-targeted members, single & multi-post views, all positive/negative/emoji reactions, and channel boosts via TeleBirr, M-Pesa, or Wallet.</p>
         <div class="hero-cta-row">
           <button class="primary-cta tactile magnetic" onclick="document.getElementById('catalogAnchor').scrollIntoView({behavior:'smooth'})">Explore All 103 Packages ↓</button>
-          <button class="pill-btn tactile magnetic" style="padding:12px 18px;border-radius:15px;" onclick="openTracker(this)">View My Orders</button>
+          <button class="pill-btn tactile magnetic" style="padding:13px 19px;border-radius:15px;" onclick="openTracker(this)">View My Orders</button>
         </div>
       </div>
 
@@ -1433,14 +1497,14 @@
         <svg id="glassMannequinSvg" class="mannequin-svg" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EthioBoost Glass Growth Mannequin">
           <defs>
             <linearGradient id="mannequinGlassBody" x1="50" y1="30" x2="190" y2="250" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55"/>
-              <stop offset="48%" stop-color="#1890FF" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.65"/>
+              <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.48"/>
+              <stop offset="48%" stop-color="#1890FF" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0F172A" stop-opacity="0.6"/>
             </linearGradient>
             <linearGradient id="mannequinRim" x1="40" y1="20" x2="200" y2="240" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
-              <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.2"/>
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+              <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.18"/>
             </linearGradient>
             <linearGradient id="visorGlow" x1="85" y1="54" x2="155" y2="74" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#38BDF8"/>
@@ -1448,10 +1512,10 @@
             </linearGradient>
           </defs>
 
-          <ellipse cx="120" cy="256" rx="74" ry="12" fill="rgba(24, 144, 255, 0.22)" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2"/>
+          <ellipse cx="120" cy="256" rx="74" ry="12" fill="rgba(24, 144, 255, 0.18)" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.2"/>
           <path d="M62 132C62 110 82 98 120 98C158 98 178 110 178 132L168 214C166 228 152 238 120 238C88 238 74 228 72 214L62 132Z"
                 fill="url(#mannequinGlassBody)" stroke="url(#mannequinRim)" stroke-width="2"/>
-          <circle cx="120" cy="148" r="24" fill="rgba(14, 165, 233, 0.18)" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.5"/>
+          <circle cx="120" cy="148" r="24" fill="rgba(14, 165, 233, 0.16)" stroke="rgba(255, 255, 255, 0.4)" stroke-width="1.5"/>
           <path d="M111 154L122 141L129 147L136 138" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M130 138H136V144" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M56 126C42 136 36 162 44 192C47 202 58 202 61 191L67 142"
@@ -1470,7 +1534,7 @@
         <h2 style="font-size:1.55rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:8px;">
           Built for Ethiopian Channels, Brands & Creators
         </h2>
-        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.5;margin-bottom:16px;" id="dynamicPromoHeadline">
+        <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.55;margin-bottom:16px;" id="dynamicPromoHeadline">
           Scale your Telegram audience in ETB without international cards or sharing your password.
         </p>
 
@@ -1757,7 +1821,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ALL ORDERS LIVE TRACKER (NO CODE NEEDED) -->
+  <!-- MODAL 3: ALL ORDERS LIVE TRACKER (WITH 1-TAP REORDER) -->
   <div class="backdrop" id="trackerBackdrop" onclick="if(event.target===this) closeTracker()">
     <div class="modal-window" id="trackerWindow">
       <div class="modal-head">
@@ -1777,7 +1841,7 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION (BOT API, ADMIN CHAT ID & PAYMENT ACCOUNTS)
+    // 1. CONFIGURATION (BOT API, ADMIN CHAT ID & PAYMENT ACCOUNTS — UNCHANGED)
     // =========================================================================
     const CONFIG = {
       BOT_TOKEN: "9156801499:AAHOYRRFjhpnE082Bh0TQJzpH_Bqt6ONuCw",
@@ -1797,7 +1861,7 @@
       "Scale your Telegram audience in ETB without international cards or sharing your password.";
 
     // =========================================================================
-    // 2. INTRO SPLASH CONTROLLER
+    // 2. INTRO SPLASH & KINETIC LOGO BURST CONTROLLER
     // =========================================================================
     function dismissIntro() {
       const splash = document.getElementById("introSplash");
@@ -1807,8 +1871,25 @@
     }
     setTimeout(dismissIntro, 1850);
 
+    function triggerLogoBurst(e, brandEl) {
+      if (e) e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const svg = brandEl ? brandEl.querySelector(".brand-logo-svg") : document.getElementById("navLogoSvg");
+      if (!svg || !svg.animate || prefersReducedMotion) return;
+      svg.animate(
+        [
+          { transform: "scale(1) rotate(0deg)" },
+          { transform: "scale(1.26, 0.85) rotate(-14deg)", offset: 0.25 },
+          { transform: "scale(0.9, 1.18) rotate(368deg)", offset: 0.65 },
+          { transform: "scale(1.06, 0.96) rotate(356deg)", offset: 0.85 },
+          { transform: "scale(1) rotate(360deg)" }
+        ],
+        { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+    }
+
     // =========================================================================
-    // 3. COMPLETE MEMBERSGRAM CATALOG (ALL 103 PACKAGES)
+    // 3. COMPLETE MEMBERSGRAM CATALOG (ALL 103 PACKAGES — UNCHANGED)
     // =========================================================================
     function makeReactionPkg(id, sub, title, emojiSet, qty, mgUsd, mgOldUsd, badge) {
       const isMulti = emojiSet.split(" ").length > 1;
@@ -1834,16 +1915,14 @@
               : `${qty.toLocaleString()} ${emojiSet} reactions added to your chosen post`,
             "Boosts interactive engagement alongside your post views",
             "Make sure emoji reactions are enabled in your channel/group settings",
-            "100% safe—requires only your public post URL"
+            "Safe delivery—requires only your public post URL"
           ]
         }
       };
     }
 
     const DEFAULT_PACKAGES = [
-      // =======================================================================
-      // MEMBERS (24 PACKAGES: GLOBAL 1M / 3M / 12M + COUNTRY TARGETED)
-      // =======================================================================
+      // MEMBERS (24 PACKAGES)
       {
         id: "m1", cat: "Members", sub: "global", title: "100 Global Members (1 Month)",
         desc: "Starter global Telegram members with 30-day stay guarantee.",
@@ -1942,7 +2021,7 @@
             "Extended 90-day (3-month) retention & free refill coverage",
             "High-stability real Telegram users with natural join pacing",
             "Ideal for monetization, sponsor pitches, and brand channels",
-            "100% safe—requires only your public @username or t.me link"
+            "Safe—requires only your public @username or t.me link"
           ]
         }
       },
@@ -2253,9 +2332,7 @@
         }
       },
 
-      // =======================================================================
-      // VIEWS (8 PACKAGES: SINGLE POST, LAST 5 POSTS & LAST 100 POSTS)
-      // =======================================================================
+      // VIEWS (8 PACKAGES)
       {
         id: "v1", cat: "Views", sub: "single", title: "500 Post Views (Single Post)",
         desc: "Instant view boost on 1 public channel post.",
@@ -2303,7 +2380,7 @@
             "50,000 high-speed views on 1 post for major campaigns",
             "Permanent retention with zero drop",
             "Boosts post visibility in Telegram search",
-            "100% safe using only your public post URL"
+            "Safe delivery using only your public post URL"
           ]
         }
       },
@@ -2393,10 +2470,7 @@
         }
       },
 
-      // =======================================================================
-      // REACTIONS (ALL 63 PACKAGES FROM MEMBERSGRAM.COM/BUY-TELEGRAM-REACTION)
-      // =======================================================================
-      // Positive Multiple Reactions (4 Quality Tiers x 3 Quantities = 12)
+      // REACTIONS (ALL 63 PACKAGES)
       makeReactionPkg("r1", "positive", "10 Positive Global Reactions 🌍", "👍 🤩 🎉 🔥 ❤️ 👏", 10, 0.09, 2.09, "96% OFF"),
       makeReactionPkg("r2", "positive", "100 Positive Global Reactions 🔥", "👍 🤩 🎉 🔥 ❤️ 👏", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r3", "positive", "1,000 Positive Global Reactions 🌍", "👍 🤩 🎉 🔥 ❤️ 👏", 1000, 0.21, 2.21, "90% OFF"),
@@ -2410,12 +2484,10 @@
       makeReactionPkg("r11", "positive", "100 Positive Global Reactions (VIP)", "👍 🤩 🎉 🔥 ❤️ 👏", 100, 2.79, 4.79, "42% OFF"),
       makeReactionPkg("r12", "positive", "1,000 Positive Global Reactions (VIP)", "👍 🤩 🎉 🔥 ❤️ 👏", 1000, 20.99, 22.99, "VIP"),
 
-      // Negative Multiple Reactions (3)
       makeReactionPkg("r13", "negative", "10 Mild Shade (Negative Mix)", "👎 😁 😢 💩 🤮 🤔 🤯 🤬", 10, 0.09, 2.09, "96% OFF"),
       makeReactionPkg("r14", "negative", "100 Hard Hit (Negative Mix)", "👎 😁 😢 💩 🤮 🤔 🤯 🤬", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r15", "negative", "1,000 Total Chaos (Negative Mix)", "👎 😁 😢 💩 🤮 🤔 🤯 🤬", 1000, 0.21, 2.21, "90% OFF"),
 
-      // Positive Individual Emojis (7 Emojis x 3 Quantities = 21)
       makeReactionPkg("r16", "single", "10 Show Love ❤️", "❤️", 10, 0.09, 2.09, "96% OFF"),
       makeReactionPkg("r17", "single", "100 Spread Love ❤️", "❤️", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r18", "single", "1,000 Love Storm ❤️", "❤️", 1000, 0.21, 2.21, "90% OFF"),
@@ -2444,7 +2516,6 @@
       makeReactionPkg("r35", "single", "100 Big Applause 👏", "👏", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r36", "single", "1,000 Standing Ovation 👏", "👏", 1000, 0.21, 2.21, "90% OFF"),
 
-      // Negative Individual Emojis (5 Emojis x 3 Quantities = 15)
       makeReactionPkg("r37", "negative", "10 Soft Dislike 👎", "👎", 10, 0.09, 2.09, "96% OFF"),
       makeReactionPkg("r38", "negative", "100 Heavy Dislike 👎", "👎", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r39", "negative", "1,000 Dislike Wave 👎", "👎", 1000, 0.70, 2.70, "74% OFF"),
@@ -2465,7 +2536,6 @@
       makeReactionPkg("r50", "negative", "100 Banana Mode 🍌", "🍌", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r51", "negative", "1,000 Total Madness 🍌", "🍌", 1000, 0.70, 2.70, "74% OFF"),
 
-      // Other Expressive Emojis (4 Emojis x 3 Quantities = 12)
       makeReactionPkg("r52", "single", "10 Think About 🤔", "🤔", 10, 0.09, 2.09, "96% OFF"),
       makeReactionPkg("r53", "single", "100 Make Them Think 🤔", "🤔", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r54", "single", "1,000 Deep Thinking 🤔", "🤔", 1000, 0.21, 2.21, "90% OFF"),
@@ -2482,9 +2552,7 @@
       makeReactionPkg("r62", "single", "100 Cool Vibes 😎", "😎", 100, 0.14, 2.14, "93% OFF"),
       makeReactionPkg("r63", "single", "1,000 Too Cool 😎", "😎", 1000, 0.21, 2.21, "90% OFF"),
 
-      // =======================================================================
-      // BOOSTS (8 PACKAGES: 1 DAY, 7 DAYS & 30 DAYS)
-      // =======================================================================
+      // BOOSTS (8 PACKAGES)
       {
         id: "b1", cat: "Boosts", sub: "1d", title: "5 Channel Boosts (1 Day)",
         desc: "24-hour channel boost for quick Stories & level perks.",
@@ -2583,7 +2651,7 @@
             "Full 30-day boost duration without weekly renewals",
             "Unlocks daily channel Stories, custom reply styles & emoji status",
             "Delivered by real Telegram Premium booster accounts",
-            "100% safe—requires only your public channel link"
+            "Safe delivery—requires only your public channel link"
           ]
         }
       },
@@ -2649,7 +2717,6 @@
       ]
     };
 
-    // Remote Admin State synced exclusively from your Telegram Bot commands
     let ADMIN_STATE = JSON.parse(localStorage.getItem("eb_admin_state") || "null") || {
       markupETB: CONFIG.STANDARD_MARKUP_ETB,
       discountPct: 0,
@@ -2728,7 +2795,7 @@
     };
 
     // =========================================================================
-    // 4. LIQUID GLASS JELLY PHYSICS, MAGNETS & MANNEQUIN TILT
+    // 4. LIQUID GLASS PHYSICS, MAGNETS & MANNEQUIN TILT
     // =========================================================================
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -2767,8 +2834,8 @@
         if (target) {
           activeMagEl = target;
           const r = target.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
-          const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
           target.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
           target.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
         }
@@ -2779,13 +2846,13 @@
       if (!el || !el.animate || prefersReducedMotion) return;
       el.animate(
         [
-          { transform: "scale(1.05, 0.91)" },
-          { transform: "scale(0.95, 1.05)", offset: 0.28 },
-          { transform: "scale(1.025, 0.98)", offset: 0.56 },
-          { transform: "scale(0.992, 1.008)", offset: 0.78 },
+          { transform: "scale(1.045, 0.92)" },
+          { transform: "scale(0.96, 1.04)", offset: 0.28 },
+          { transform: "scale(1.02, 0.985)", offset: 0.56 },
+          { transform: "scale(0.994, 1.006)", offset: 0.78 },
           { transform: "scale(1, 1)" }
         ],
-        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
       );
     }
 
@@ -2872,7 +2939,7 @@
     }
 
     // =========================================================================
-    // 6. SERVERLESS TELEGRAM BOT SYNC (ORDERS + ADMIN COMMANDS ONLY)
+    // 6. SERVERLESS TELEGRAM BOT SYNC (ORDERS + ADMIN COMMANDS — UNCHANGED)
     // =========================================================================
     function getOrders() {
       return JSON.parse(localStorage.getItem("eb_orders") || "[]");
@@ -3038,7 +3105,7 @@
                     requirement: "Public Link Only",
                     benefits: [
                       `${title} delivered smoothly`,
-                      "100% safe—requires only your public link",
+                      "Requires only your public link",
                       "Live tracking inside EthioBoost"
                     ]
                   }
@@ -3189,11 +3256,11 @@
       windowEl.animate(
         [
           { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`, opacity: 0.2 },
-          { transform: "translate3d(0, 0, 0) scale(1.022, 0.985)", opacity: 1, offset: 0.65 },
-          { transform: "translate3d(0, 0, 0) scale(0.994, 1.006)", opacity: 1, offset: 0.84 },
+          { transform: "translate3d(0, 0, 0) scale(1.018, 0.99)", opacity: 1, offset: 0.65 },
+          { transform: "translate3d(0, 0, 0) scale(0.995, 1.005)", opacity: 1, offset: 0.84 },
           { transform: "translate3d(0, 0, 0) scale(1, 1)", opacity: 1 }
         ],
-        { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
       );
     }
 
@@ -3570,7 +3637,7 @@
     document.head.appendChild(styleSheet);
 
     // =========================================================================
-    // 12. PRODUCT DETAILS VIEW -> CHECKOUT STEP TRANSITION
+    // 12. PRODUCT DETAILS VIEW -> CHECKOUT STEP & 1-TAP REORDER
     // =========================================================================
     function animateModalStepSwap(targetEl) {
       if (prefersReducedMotion || !targetEl || !targetEl.animate) return;
@@ -3599,7 +3666,7 @@
       animateModalStepSwap(orderForm);
     }
 
-    function openCheckout(pkgId, cardEl) {
+    function openCheckout(pkgId, cardEl, prefillLink = "", jumpStraightToForm = false) {
       checkoutOriginEl = cardEl || null;
       selectedPkg = getAllPackages().find((p) => p.id === pkgId);
       if (!selectedPkg) return;
@@ -3617,8 +3684,8 @@
       document.getElementById("proceedToOrderBtn").textContent =
         `Continue to Order — ${selectedPkgPricing.price.toLocaleString()} ETB →`;
 
-      document.getElementById("productDetailsView").style.display = "block";
-      document.getElementById("orderForm").style.display = "none";
+      document.getElementById("productDetailsView").style.display = jumpStraightToForm ? "none" : "block";
+      document.getElementById("orderForm").style.display = jumpStraightToForm ? "block" : "none";
       document.getElementById("confirmationView").style.display = "none";
 
       document.getElementById("modalCat").textContent = selectedPkgPricing.isFirstOrderDeal
@@ -3631,9 +3698,11 @@
       document.getElementById("linkLabel").textContent = isPost
         ? "Public Telegram Post Link"
         : "Public Channel or Group Link";
-      document.getElementById("targetLink").placeholder = isPost
+      const targetInput = document.getElementById("targetLink");
+      targetInput.placeholder = isPost
         ? "https://t.me/yourchannel/123"
         : "https://t.me/yourchannel or @yourchannel";
+      targetInput.value = prefillLink || "";
 
       const defaultMethod = getWalletBalance() >= selectedPkgPricing.price ? "Wallet" : "TeleBirr";
       selectMethod(defaultMethod);
@@ -3643,6 +3712,27 @@
         document.getElementById("checkoutWindow"),
         checkoutOriginEl
       );
+    }
+
+    function reorderFromTracker(orderIndex, btnEl) {
+      const orders = getOrders();
+      const pastOrder = orders[orderIndex];
+      if (!pastOrder) return;
+
+      const allPkgs = getAllPackages();
+      const matchedPkg =
+        (pastOrder.pkgId && allPkgs.find((p) => p.id === pastOrder.pkgId)) ||
+        allPkgs.find((p) => p.title === pastOrder.serviceName);
+
+      if (!matchedPkg) {
+        showIsland("This package is no longer available.");
+        return;
+      }
+
+      clearInterval(trackerPollTimer);
+      document.getElementById("trackerBackdrop").classList.remove("open");
+      openCheckout(matchedPkg.id, btnEl || document.getElementById("navTrackBtn"), pastOrder.targetLink, true);
+      showIsland(`Loaded repeat order: ${matchedPkg.title}`);
     }
 
     function closeCheckout() {
@@ -3741,6 +3831,7 @@
 
       const order = {
         orderId: "EB-" + Math.floor(10000 + Math.random() * 90000),
+        pkgId: selectedPkg.id,
         serviceName: selectedPkg.title,
         category: selectedPkg.cat,
         targetLink,
@@ -3886,10 +3977,11 @@
       }
 
       box.innerHTML = orders
-        .map((o) => {
+        .map((o, idx) => {
           const stKey = o.stage || (o.paymentMethod === "EthioBoost Wallet" ? "approved" : "hold");
           const meta = STAGE_META[stKey] || STAGE_META.hold;
           const isRejected = stKey === "rejected";
+          const isDone = stKey === "done";
 
           const segs = [1, 2, 3, 4]
             .map((n) => {
@@ -3918,9 +4010,16 @@
                 <span>Done</span>
               </div>
 
-              <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-secondary);margin-top:10px;padding-top:8px;border-top:1px solid var(--border-hairline);">
-                <span>${escapeHTML(o.paymentMethod)} • ${o.priceETB.toLocaleString()} ETB</span>
-                <span>${escapeHTML(o.createdAt)}</span>
+              <div class="track-card-foot">
+                <div>
+                  <div>${escapeHTML(o.paymentMethod)} • ${o.priceETB.toLocaleString()} ETB</div>
+                  <div style="font-size:0.71rem;opacity:0.8;">${escapeHTML(o.createdAt)}</div>
+                </div>
+                <button type="button"
+                        class="reorder-pill ${isDone ? "done-highlight" : ""} tactile"
+                        onclick="reorderFromTracker(${idx}, this)">
+                  ↻ Reorder
+                </button>
               </div>
             </div>
           `;
